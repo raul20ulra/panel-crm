@@ -1,0 +1,16 @@
+# Configuración local de Supabase del panel (equivale a `supabase init`).
+# Solo afecta al entorno local de la CLI. En el proyecto remoto la autenticación
+# se configura en el panel de Supabase: registros desactivados, TOTP, JWT de 1 h y refresh rotativo.
+project_id = "panel-rsa"
+
+[db]
+major_version = 17
+
+[auth]
+enable_signup = false
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true

@@ -1,0 +1,201 @@
+@import "tailwindcss";
+/* Tokens de marca en tailwind-tokens.css. */
+@import "./tailwind-tokens.css";
+
+/* ── Tokens semánticos del panel (misma paleta que la app Gastos) ──────────────
+   El tono y la apariencia los pone src/lib/tema.ts (y public/tema.js antes del primer pintado)
+   como data-tono y data-apariencia en <html>. Contraste AA comprobado en los 10 temas
+   (texto ≥ 4,5:1; borde de campos ≥ 3:1). Nota: `ok` sobre `superficie-2` y `acento` sobre `suave`
+   no llegan a 4,5:1 en algunos tonos: no se usan como texto sobre esos fondos. */
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-linea: var(--linea);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-acento: var(--acento);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-suave: var(--suave);
+  --color-ok: var(--ok);
+  --color-error: var(--error);
+  --color-aviso: var(--aviso);
+  --color-campo: var(--campo);
+  --color-segmento: var(--segmento);
+}
+
+/* Claro (por defecto) · Cielo */
+:root {
+  color-scheme: light;
+  --superficie: #ffffff;
+  --tinta: #0b0f14;
+  --tinta-2: #3d4a59;
+  --sobre-acento: #ffffff;
+  --ok: #1f7a3d;
+  --error: #c0322b;
+  --aviso: #8a5300;
+  --campo: #6f8091;
+  --segmento: #ffffff;
+  --barra: rgba(255, 255, 255, 0.72);
+  --sombra-tarjeta: 0 1px 2px rgba(11, 15, 20, 0.05), 0 8px 24px rgba(11, 15, 20, 0.06);
+  --sombra-flotante: 0 24px 64px rgba(11, 15, 20, 0.18);
+
+  --t-fondo: #eef7fb;
+  --t-superficie-2: #e3f1f7;
+  --t-linea: #d3e4ec;
+  --t-acento: #356782;
+  --t-suave: #b0deee;
+  --t-acento-oscuro: #b0deee;
+
+  --fondo: var(--t-fondo);
+  --superficie-2: var(--t-superficie-2);
+  --linea: var(--t-linea);
+  --acento: var(--t-acento);
+  --suave: var(--t-suave);
+}
+:root[data-tono="lavanda"] {
+  --t-fondo: #f4f2fb; --t-superficie-2: #ebe7f7; --t-linea: #dcd6ee; --t-acento: #5b4b9e; --t-suave: #ddd5f5; --t-acento-oscuro: #cfc4f5;
+}
+:root[data-tono="menta"] {
+  --t-fondo: #eef8f3; --t-superficie-2: #e1f2e9; --t-linea: #cfe5d9; --t-acento: #2c6e55; --t-suave: #c4ead6; --t-acento-oscuro: #b5e6cc;
+}
+:root[data-tono="melocoton"] {
+  --t-fondo: #fcf3ee; --t-superficie-2: #f8e6dc; --t-linea: #efd8cb; --t-acento: #9a4a2e; --t-suave: #f7d5c4; --t-acento-oscuro: #f5c9b3;
+}
+:root[data-tono="rosa"] {
+  --t-fondo: #fcf1f5; --t-superficie-2: #f7e3eb; --t-linea: #eed3de; --t-acento: #94405f; --t-suave: #f5cddd; --t-acento-oscuro: #f2bcd1;
+}
+
+/* Oscuro: igual para todos los tonos; el acento es el pastel de cada tono. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-apariencia="claro"]) {
+    color-scheme: dark;
+    --fondo: #0b0f14; --superficie: #141c27; --superficie-2: #223042; --linea: #2c3a4c;
+    --tinta: #ffffff; --tinta-2: #b9c8d6; --sobre-acento: #0b0f14;
+    --acento: var(--t-acento-oscuro);
+    --suave: color-mix(in srgb, var(--t-acento-oscuro) 18%, #141c27);
+    --ok: #34c759; --error: #ff6b61; --aviso: #ff9f0a; --campo: #6485a0; --segmento: #3a4a5e;
+    --barra: rgba(20, 28, 39, 0.72);
+    --sombra-tarjeta: none;
+    --sombra-flotante: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+}
+:root[data-apariencia="oscuro"] {
+  color-scheme: dark;
+  --fondo: #0b0f14; --superficie: #141c27; --superficie-2: #223042; --linea: #2c3a4c;
+  --tinta: #ffffff; --tinta-2: #b9c8d6; --sobre-acento: #0b0f14;
+  --acento: var(--t-acento-oscuro);
+  --suave: color-mix(in srgb, var(--t-acento-oscuro) 18%, #141c27);
+  --ok: #34c759; --error: #ff6b61; --aviso: #ff9f0a; --campo: #6485a0; --segmento: #3a4a5e;
+  --barra: rgba(20, 28, 39, 0.72);
+  --sombra-tarjeta: none;
+  --sombra-flotante: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background: var(--fondo);
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Piezas estilo iOS ─────────────────────────────────────────────────────── */
+/* Tarjeta blanca de lista agrupada */
+@utility tarjeta {
+  background: var(--superficie);
+  border: 1px solid color-mix(in srgb, var(--linea) 70%, transparent);
+  box-shadow: var(--sombra-tarjeta);
+}
+/* Barras translúcidas con desenfoque (cabecera, barra de pestañas, lateral) */
+@utility barra {
+  background: var(--barra);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+/* Hoja flotante (diálogos) */
+@utility hoja {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  box-shadow: var(--sombra-flotante);
+}
+/* Título grande (Large Title) */
+@utility titulo-grande {
+  font-family: var(--font-display);
+  font-size: 2.125rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+/* Control segmentado: contenedor + botones con aria-pressed / aria-checked / aria-current */
+@utility segmentado {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--superficie-2);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .barra {
+    background: var(--superficie);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Entrada suave de tarjetas (la reducción de movimiento la anula más abajo) */
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.entra {
+  animation: entra 280ms var(--ease-salida) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Presupuesto: vista para imprimir o guardar en PDF */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  html,
+  body,
+  #raiz,
+  #raiz > div,
+  main {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+  }
+  #raiz > div {
+    padding-left: 0 !important;
+  }
+  .no-imprimir {
+    display: none !important;
+  }
+  .hoja-impresion {
+    box-shadow: none !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .fila-impresion {
+    break-inside: avoid;
+  }
+}

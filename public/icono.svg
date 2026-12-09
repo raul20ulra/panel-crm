@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Panel RSA">
+  <!-- Panel RSA · icono de acceso directo: cuadrícula de mosaicos (panel de control) en acero sobre azul claro.
+       Sin el logo de RSA. Todo el dibujo cabe en la zona segura maskable (círculo del 80 %). -->
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6eef7"/>
+      <stop offset="1" stop-color="#b0deee"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#f)"/>
+  <g transform="translate(256 256) scale(1.22) translate(-256 -256)">
+  <!-- Mosaico 1: acero lleno -->
+  <rect x="128" y="128" width="116" height="116" rx="30" fill="#356782"/>
+  <!-- Mosaico 2: blanco con barras (resumen) -->
+  <rect x="268" y="128" width="116" height="116" rx="30" fill="#ffffff"/>
+  <rect x="294" y="186" width="16" height="34" rx="8" fill="#356782"/>
+  <rect x="318" y="164" width="16" height="56" rx="8" fill="#356782"/>
+  <rect x="342" y="150" width="16" height="70" rx="8" fill="#356782"/>
+  <!-- Mosaico 3: blanco con indicador de estado -->
+  <rect x="128" y="268" width="116" height="116" rx="30" fill="#ffffff"/>
+  <circle cx="186" cy="326" r="30" fill="none" stroke="#b0deee" stroke-width="13"/>
+  <path d="M186 296 a30 30 0 0 1 28.5 39.3" fill="none" stroke="#356782" stroke-width="13" stroke-linecap="round"/>
+  <!-- Mosaico 4: acero con lista -->
+  <rect x="268" y="268" width="116" height="116" rx="30" fill="#356782"/>
+  <rect x="294" y="302" width="64" height="12" rx="6" fill="#b0deee"/>
+  <rect x="294" y="338" width="44" height="12" rx="6" fill="#ffffff"/>
+  </g>
+</svg>

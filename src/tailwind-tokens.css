@@ -1,0 +1,41 @@
+/* RSA Design · Sistema visual 2.0 para Tailwind 4 (Panel RSA).
+   Mismos valores que tokens.css. Uso: @import "./tailwind-tokens.css"; después de @import "tailwindcss"; */
+@theme {
+  --color-rsa-negro: #0b0f14;
+  --color-rsa-blanco: #ffffff;
+  --color-rsa-azul-claro: #b0deee;
+  --color-rsa-acero: #356782;
+  --color-rsa-cian: #19b6d2;
+  --color-rsa-enlace: #0d5a87;
+  --color-rsa-gris-1: #141c27;
+  --color-rsa-gris-2: #223042;
+  --color-rsa-gris-3: #3d4a59;
+  --color-rsa-gris-4: #b9c8d6;
+  --color-rsa-gris-5: #eef7fb;
+  --color-estado-ok: #34c759;
+  --color-estado-aviso: #ff9f0a;
+  --color-estado-error: #ff453a;
+
+  --radius-s: 10px;
+  --radius-m: 18px;
+  --radius-l: 24px;
+  --radius-xl: 28px;
+
+  --shadow-suave: 0 1px 2px rgba(11, 15, 20, 0.06), 0 12px 40px rgba(11, 15, 20, 0.10);
+  --shadow-flotante: 0 30px 80px rgba(11, 15, 20, 0.28);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-muelle: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.089 24.3%, 1.085 26.8%, 1.026 34.4%, 1.002 39.3%, 0.994 44.4%, 1.001 59.8%, 1);
+}
+
+/* Vidrio: clase utilitaria común */
+@utility vidrio {
+  background: rgba(20, 28, 39, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
